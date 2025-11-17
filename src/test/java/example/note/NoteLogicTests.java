@@ -25,24 +25,13 @@ public class NoteLogicTests {
     }
 
     /**
-     * Позитивный тест команды /add
+     * Позитивный тест команды /add и /notes
      */
     @Test
-    @DisplayName("/add - позитивная проверка")
-    void handleMessageAddTest() {
-        String addNote = noteLogic.handleMessage("/add test");
-        String notes = noteLogic.handleMessage("/notes");
+    @DisplayName("/add и /notes - позитивная проверка")
+    void handleMessageAddAndNotesTest() {
+        String addNote = noteLogic.handleMessage("/add test1");
         Assertions.assertEquals("Note added!", addNote);
-        Assertions.assertEquals("Your notes: 1. test", notes);
-    }
-
-    /**
-     * Позитивный тест команды /notes
-     */
-    @Test
-    @DisplayName("/notes - позитивная проверка")
-    void handleMessageNotesTest() {
-        noteLogic.handleMessage("/add test1");
         noteLogic.handleMessage("/add test2");
         String notes = noteLogic.handleMessage("/notes");
         Assertions.assertEquals("Your notes: 1. test1; 2. test2", notes);

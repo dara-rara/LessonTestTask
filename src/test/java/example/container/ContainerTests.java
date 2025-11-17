@@ -12,21 +12,17 @@ import org.junit.jupiter.api.Test;
  */
 @DisplayName("Тесты Container")
 public class ContainerTests {
-
+    private static final Item item1 = new Item(1);;
+    private static final Item item2  = new Item(2);
     private Container container;
-    private Item item1;
-    private Item item2;
 
     /**
      * Инициализация тестового окружения:
      * Создание экземляра Container
-     * Создание двух экземляров Item
      */
     @BeforeEach
     void initEach() {
         this.container = new Container();
-        this.item1 = new Item(1);
-        this.item2 = new Item(2);
     }
 
     /**
@@ -34,10 +30,10 @@ public class ContainerTests {
      */
     @Test
     @DisplayName("add - позитивная проверка")
-    void addTest() {
+    void addItemTest() {
         container.add(item1);
         Assertions.assertTrue(container.contains(item1));
-        Assertions.assertEquals(container.size(), 1);
+        Assertions.assertEquals(1, container.size());
     }
 
     /**
@@ -45,11 +41,11 @@ public class ContainerTests {
      */
     @Test
     @DisplayName("remove - позитивная проверка")
-    void removeTest() {
+    void removeItemTest() {
         container.add(item1);
         container.add(item2);
         container.remove(item1);
         Assertions.assertFalse(container.contains(item1));
-        Assertions.assertEquals(container.size(), 1);
+        Assertions.assertEquals(1, container.size());
     }
 }

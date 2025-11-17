@@ -15,7 +15,7 @@ public class BotLogicTests {
 
     private TestBot testBot;
     private BotLogic botLogic;
-    private User user;
+    private static final User user = new User(1L);;
 
     /**
      * Инициализация тестового окружения:
@@ -27,7 +27,6 @@ public class BotLogicTests {
     void initEach() {
         this.testBot = new TestBot();
         this.botLogic = new BotLogic(testBot);
-        this.user = new User(1L);
     }
 
     /**
@@ -73,10 +72,10 @@ public class BotLogicTests {
         Assertions.assertEquals("Введите текст напоминания", testBot.getMessage(0));
         botLogic.processCommand(user, "test");
         Assertions.assertEquals("Через сколько секунд напомнить?", testBot.getMessage(1));
-        botLogic.processCommand(user, "3");
+        botLogic.processCommand(user, "1");
         Assertions.assertEquals("Напоминание установлено", testBot.getMessage(2));
         Assertions.assertEquals(3, testBot.getMessages().size());
-        Thread.sleep(3020); // +20 мс для отправки сообщения
+        Thread.sleep(1020); // +20 мс для отправки сообщения
         Assertions.assertEquals("Сработало напоминание: 'test'", testBot.getMessage(3));
     }
 
@@ -97,6 +96,8 @@ public class BotLogicTests {
 
     /**
      * Позитивный тест команды /repeat
+     * Проверка с повторной ошибкой в задачи
+     * Проверка удаления вопроса из списка для повторения после правильного ответа
      */
     @Test
     @DisplayName("/repeat - позитивная проверка")
@@ -107,19 +108,13 @@ public class BotLogicTests {
 
         botLogic.processCommand(user, "/repeat");
         Assertions.assertEquals("Вычислите степень: 10^2", testBot.getMessage(5));
-        botLogic.processCommand(user, "100");
-        Assertions.assertEquals("Правильный ответ!", testBot.getMessage(6));
-        Assertions.assertEquals("Тест завершен", testBot.getMessage(7));
-    }
-
-    /**
-     * Негативный тест команды /repeat
-     * Отсутствуют вопросы для повторения
-     */
-    @Test
-    @DisplayName("/repeat - негативная проверка (нет вопросов)")
-    void processCommandRepeatNoQuestionTest() {
+        botLogic.processCommand(user, "101");
+        Assertions.assertEquals("Вы ошиблись, верный ответ: 100", testBot.getMessage(6));
         botLogic.processCommand(user, "/repeat");
-        Assertions.assertEquals("Нет вопросов для повторения", testBot.getMessage(0));
+        botLogic.processCommand(user, "100");
+        Assertions.assertEquals("Правильный ответ!", testBot.getMessage(9));
+        Assertions.assertEquals("Тест завершен", testBot.getMessage(10));
+        botLogic.processCommand(user, "/repeat");
+        Assertions.assertEquals("Нет вопросов для повторения", testBot.getMessage(11));
     }
 }
